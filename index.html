@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-сынып физикасы — Қатты, сұйық, газдың молекулалық құрылысы</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --line: #d8e1ee;
+      --text: #1f2d3d;
+      --muted: #5f6f82;
+      --primary: #2f6fed;
+      --primary-soft: #e9f0ff;
+      --good: #16814b;
+      --good-soft: #e9f8ef;
+      --warn: #b56a00;
+      --warn-soft: #fff3df;
+      --bad: #b3342b;
+      --bad-soft: #fdeceb;
+      --shadow: 0 10px 24px rgba(31, 45, 61, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f5f8fd 0%, #eef3fa 100%);
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      padding: 22px 24px;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .goal-box {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #cbdcff;
+      font-size: 14px;
+    }
+
+    .banner {
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .banner strong {
+      color: var(--primary);
+    }
+
+    .mode-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #eef2f7;
+      border: 1px solid var(--line);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .visual-card {
+      padding: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .top-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    button,
+    select,
+    input[type="range"],
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      color: var(--text);
+      transition: 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(31, 45, 61, 0.07);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.good {
+      background: var(--good);
+      color: #fff;
+      border-color: var(--good);
+    }
+
+    button.warn {
+      background: #fffbf3;
+      border-color: #f2d7a2;
+      color: #8c5a00;
+    }
+
+    button.active {
+      background: var(--primary-soft);
+      border-color: #b7ccff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .canvas-wrap {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f9fbff 0%, #eff4fc 100%);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: linear-gradient(180deg, #fdfefe 0%, #eef4ff 100%);
+    }
+
+    .state-row,
+    .control-row,
+    .toggle-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .slider-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 14px;
+      align-items: center;
+      background: #f9fbff;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+
+    .slider-box label {
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .small-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .compare-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .mini-head {
+      padding: 10px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      background: #f7faff;
+      text-align: center;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .obs-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .obs-item {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: #f8fbff;
+      border: 1px solid var(--line);
+    }
+
+    .obs-item strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .stats-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #cbdcff;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .teacher-panel,
+    .help-panel {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px dashed #b8c8dc;
+      background: #fbfdff;
+      display: none;
+    }
+
+    .teacher-panel h3,
+    .help-panel h3,
+    .exp-card h3,
+    .result-card h3 {
+      margin-top: 0;
+    }
+
+    .teacher-note {
+      background: #fff7e9;
+      border: 1px solid #f1d496;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .experiments {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .exp-card,
+    .result-card {
+      padding: 18px;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sample-wrap {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fbfdff;
+    }
+
+    .sample-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #f7faff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .question-block {
+      display: grid;
+      gap: 12px;
+    }
+
+    .q-item {
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fcfdff;
+    }
+
+    .q-item p {
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback.good {
+      display: block;
+      background: var(--good-soft);
+      color: #135c37;
+      border: 1px solid #bfe7cf;
+    }
+
+    .feedback.warn {
+      display: block;
+      background: var(--warn-soft);
+      color: #855200;
+      border: 1px solid #f0d59e;
+    }
+
+    .feedback.bad {
+      display: block;
+      background: var(--bad-soft);
+      color: #872a24;
+      border: 1px solid #efc0bc;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: #f6f9ff;
+      font-size: 14px;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    td:first-child {
+      font-weight: 700;
+      background: #fbfdff;
+      width: 220px;
+    }
+
+    .table-wrap select {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      line-height: 1.5;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .score-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .score-box .big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .summary {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fbfdff;
+      border: 1px solid var(--line);
+      line-height: 1.65;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #eef4ff;
+      color: var(--primary);
+      border: 1px solid #c9dbff;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid,
+      .exp-grid,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding-inline: 10px;
+      }
+
+      .header,
+      .visual-card,
+      .panel,
+      .exp-card,
+      .result-card,
+      .banner {
+        padding: 14px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .top-tools button,
+      .state-row button,
+      .control-row button {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="card header">
+      <h1>Қатты, сұйық, газдың молекулалық құрылысы</h1>
+      <div class="subtitle">
+        Бұл симулятор жаңа тақырыпты <strong>бақылау, тәжірибе жасау, салыстыру және қорытынды шығару</strong> арқылы түсінуге арналған.
+      </div>
+      <div class="goal-box">
+        <strong>Оқу мақсаты 7.2.3.1:</strong> қатты, сұйық, газ құрылымын молекулалық модель арқылы сипаттау және олардың айырмашылығын дәлелдеу.
+      </div>
+    </section>
+
+    <section class="card banner">
+      <div><strong>Нұсқаулық:</strong> Бақыла → тәжірибе жаса → салыстыр → қорытынды шығар.</div>
+      <div class="mode-badge" id="modeBadge">Режим: Оқушы</div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card visual-card">
+        <div class="top-tools">
+          <button id="studentModeBtn" class="active">Оқушы режимі</button>
+          <button id="teacherModeBtn">Мұғалім режимі</button>
+          <button id="helpBtn" class="warn">Түсіндірме / анықтама</button>
+        </div>
+
+        <h2 class="section-title">Негізгі визуалды аймақ</h2>
+        <div class="canvas-wrap">
+          <canvas id="mainCanvas" width="760" height="420" aria-label="Негізгі молекулалық модель"></canvas>
+        </div>
+
+        <div class="state-row">
+          <button class="state-btn active" data-state="solid">Қатты</button>
+          <button class="state-btn" data-state="liquid">Сұйық</button>
+          <button class="state-btn" data-state="gas">Газ</button>
+          <label class="toggle">
+            <input type="checkbox" id="compareToggle" />
+            <span>Қатар салыстыру режимі</span>
+          </label>
+        </div>
+
+        <div class="slider-box">
+          <label for="tempSlider">Температура</label>
+          <div><strong><span id="tempValue">45</span>%</strong></div>
+          <input id="tempSlider" type="range" min="0" max="100" value="45" />
+          <div class="small-text">Температура артса, бөлшектер қозғалысы күшейеді.</div>
+        </div>
+
+        <div class="control-row">
+          <button id="heatBtn" class="primary">Қыздыру</button>
+          <button id="coolBtn">Суыту</button>
+          <button id="pauseBtn">Тоқтату</button>
+          <button id="resetBtn">Қайта бастау</button>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="distanceToggle" />
+            <span>Молекулалар арасындағы арақашықтықты көрсету</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="trailToggle" />
+            <span>Қозғалыс ізін көрсету</span>
+          </label>
+        </div>
+
+        <div class="help-panel" id="helpPanel">
+          <h3>Бағыттаушы сұрақтар</h3>
+          <div class="small-text" style="line-height:1.7; font-size:14px; color: var(--text);">
+            <p>• Бөлшектер бір-біріне <strong>қаншалық жақын</strong> орналасқанын бақыла.</p>
+            <p>• Олар <strong>өз орнында ғана тербеле ме</strong>, әлде <strong>орын алмастыра ма</strong>?</p>
+            <p>• Зат <strong>пішінін сақтай ма</strong>, әлде <strong>ыдысқа бейімделе ме</strong>?</p>
+            <p>• Температураны өзгерткенде <strong>қозғалыс қалай өзгереді</strong>?</p>
+            <p>• Газ неге ыдыстың <strong>барлық көлемін толтыруға</strong> ұмтылады?</p>
+          </div>
+        </div>
+
+        <div class="teacher-panel" id="teacherPanel">
+          <h3>Мұғалімге арналған қысқа әдістемелік бөлім</h3>
+          <div class="small-text" style="line-height:1.7; font-size:14px; color: var(--text);">
+            <p><strong>Негізгі идея:</strong> анықтаманы бірден бермей, оқушыны бақылаудан қорытындыға әкелу.</p>
+            <p><strong>Сабақта қолдану үлгісі:</strong> 1) мұғалім негізгі модельді көрсетеді; 2) оқушылар температураны өзгертіп бақылайды; 3) қатар салыстыру режимінде кестені толтырады; 4) соңында қысқа дәлел жазады.</p>
+            <p><strong>Сұрақ қою үлгісі:</strong> «Қай күйде бөлшектер тек өз орнында тербеледі?», «Неге сұйық ағады, бірақ көлемін сақтайды?», «Неге газ ыдыстың барлық көлемін толтырады?»</p>
+          </div>
+          <div class="teacher-note">
+            <strong>Дұрыс жауаптардың қысқаша кілті:</strong><br>
+            Қатты — бөлшектер өте тығыз және реттелген, өз орнында тербеледі, пішіні мен көлемі сақталады.<br>
+            Сұйық — бөлшектер жақын, бірақ орын алмастырады; ыдыс пішінін қабылдайды, көлемін сақтайды.<br>
+            Газ — бөлшектер алшақ, еркін және ретсіз қозғалады; тұрақты пішіні мен тұрақты көлемі жоқ, берілген ыдыстың барлық көлемін толтырады.
+          </div>
+        </div>
+
+        <div class="compare-wrap" id="compareWrap">
+          <div class="compare-grid">
+            <div class="mini-card">
+              <div class="mini-head">Қатты</div>
+              <canvas id="solidCanvas" width="240" height="200"></canvas>
+            </div>
+            <div class="mini-card">
+              <div class="mini-head">Сұйық</div>
+              <canvas id="liquidCanvas" width="240" height="200"></canvas>
+            </div>
+            <div class="mini-card">
+              <div class="mini-head">Газ</div>
+              <canvas id="gasCanvas" width="240" height="200"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="experiments">
+      <article class="card exp-card">
+        <h3>Тәжірибе 1. Бақыла және ата</h3>
+        <p class="small-text">Жасырын үлгіні бақыла. Бұл қай күй? Жауапты бірден көрмейсің — алдымен байқап көр.</p>
+        <div class="exp-grid">
+          <div class="sample-wrap">
+            <div class="sample-head">Жасырын үлгі</div>
+            <canvas id="mysteryCanvas" width="260" height="220"></canvas>
+          </div>
+          <div>
+            <div class="question-block">
+              <div class="q-item">
+                <p>Қай күй көрсетілген деп ойлайсың?</p>
+                <div class="option-row">
+                  <button class="guess-btn" data-guess="solid">Қатты</button>
+                  <button class="guess-btn" data-guess="liquid">Сұйық</button>
+                  <button class="guess-btn" data-guess="gas">Газ</button>
+                  <button id="newMysteryBtn">Жаңа үлгі</button>
+                </div>
+                <div class="feedback" id="mysteryFeedback"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card exp-card">
+        <h3>Тәжірибе 2. Температураны өзгерт</h3>
+        <p class="small-text">Жоғарғы модельде температураны өзгертіп бақыла. Содан кейін сұрақтарға жауап бер.</p>
+        <div class="question-block">
+          <div class="q-item">
+            <p>1) Температура артқанда бөлшектердің қозғалысында не байқалады?</p>
+            <select id="tempQ1">
+              <option value="">Жауапты таңда</option>
+              <option value="a">Қозғалыс баяулайды</option>
+              <option value="b">Қозғалыс күшейеді, жылдамдығы артады</option>
+              <option value="c">Ештеңе өзгермейді</option>
+            </select>
+          </div>
+          <div class="q-item">
+            <p>2) Неліктен газ ыдыстың барлық көлемін толтыруға ұмтылады?</p>
+            <select id="tempQ2">
+              <option value="">Жауапты таңда</option>
+              <option value="a">Себебі газ бөлшектері бір жерде бекітілген</option>
+              <option value="b">Себебі газ бөлшектері еркін, ретсіз қозғалып, барлық бағытқа таралады</option>
+              <option value="c">Себебі газдың пішіні әрқашан шар тәрізді</option>
+            </select>
+          </div>
+          <div class="q-item">
+            <p>3) Қысқа бақылау: сен не байқадың?</p>
+            <textarea id="tempReflection" placeholder="Мысалы: Температура артқанда ..."></textarea>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <button id="checkTempBtn" class="primary">Тәжірибе 2 нәтижесін тексеру</button>
+        </div>
+        <div class="feedback" id="tempFeedback"></div>
+      </article>
+
+      <article class="card exp-card">
+        <h3>Тәжірибе 3. Салыстыр және дәлелде</h3>
+        <p class="small-text">Қатар салыстыру режимін қосып, кестені толтыр. Содан кейін 2–3 сөйлеммен қорытынды жаз.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Қасиет</th>
+                <th>Қатты</th>
+                <th>Сұйық</th>
+                <th>Газ</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="footer-actions">
+          <button id="checkTableBtn">Салыстыру кестесін тексеру</button>
+        </div>
+        <div class="feedback" id="tableFeedback"></div>
+
+        <div style="margin-top: 16px;">
+          <h3>Қысқа дәлел</h3>
+          <textarea id="proofText" placeholder="2–3 сөйлеммен түсіндір: неге қатты, сұйық және газ әртүрлі? Бөлшектердің орналасуы, арақашықтығы және қозғалысын қолдан."></textarea>
+          <div class="footer-actions">
+            <button id="checkProofBtn" class="good">Қысқа дәлелді бағалау</button>
+          </div>
+          <div class="feedback" id="proofFeedback"></div>
+        </div>
+      </article>
+
+      <article class="card result-card">
+        <h3>Сенің нәтижең</h3>
+        <p class="small-text">Нәтижең бақылау, кесте және қорытынды бөліктеріне сүйеніп есептеледі.</p>
+        <div class="footer-actions">
+          <button id="finalizeBtn" class="primary">Жалпы нәтижені шығару</button>
+          <button id="retryBtn">Қайта өту</button>
+        </div>
+
+        <div class="result-grid">
+          <div class="score-box">
+            <div>Жалпы балл</div>
+            <div class="big" id="finalScore">0 / 10</div>
+          </div>
+          <div class="score-box">
+            <div>Пайыз</div>
+            <div class="big" id="finalPercent">0%</div>
+          </div>
+          <div class="score-box">
+            <div>Бақылау</div>
+            <div class="big" id="obsScore">0 / 3</div>
+          </div>
+          <div class="score-box">
+            <div>Кесте + дәлел</div>
+            <div class="big" id="otherScore">0 / 7</div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div><span class="pill">Мұғалімдік пікір</span> <span id="teacherComment">Әзірге нәтиже шығарылған жоқ.</span></div>
+          <div style="margin-top: 10px;"><span class="pill">Қай тұсты қайта қарау керек</span> <span id="reviewAdvice">Алдымен тәжірибелерді орындап шық.</span></div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================
+    // 7-сыныпқа арналған молекулалық модель симуляторы
+    // Барлық код бір файлдың ішінде орналасқан.
+    // Сыртқы кітапхана қолданылмайды.
+    // Комментарийлер қазақ тілінде жазылды.
+    // =========================================================
+
+    // ---------- Қолданылатын DOM элементтері ----------
+    const mainCanvas = document.getElementById('mainCanvas');
+    const mysteryCanvas = document.getElementById('mysteryCanvas');
+    const compareWrap = document.getElementById('compareWrap');
+    const compareToggle = document.getElementById('compareToggle');
+    const tempSlider = document.getElementById('tempSlider');
+    const tempValue = document.getElementById('tempValue');
+    const distanceToggle = document.getElementById('distanceToggle');
+    const trailToggle = document.getElementById('trailToggle');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const helpBtn = document.getElementById('helpBtn');
+    const helpPanel = document.getElementById('helpPanel');
+    const teacherPanel = document.getElementById('teacherPanel');
+    const teacherModeBtn = document.getElementById('teacherModeBtn');
+    const studentModeBtn = document.getElementById('studentModeBtn');
+    const modeBadge = document.getElementById('modeBadge');
+    const heatBtn = document.getElementById('heatBtn');
+    const coolBtn = document.getElementById('coolBtn');
+    const newMysteryBtn = document.getElementById('newMysteryBtn');
+    const mysteryFeedback = document.getElementById('mysteryFeedback');
+    const tempQ1 = document.getElementById('tempQ1');
+    const tempQ2 = document.getElementById('tempQ2');
+    const tempReflection = document.getElementById('tempReflection');
+    const tempFeedback = document.getElementById('tempFeedback');
+    const tableFeedback = document.getElementById('tableFeedback');
+    const proofFeedback = document.getElementById('proofFeedback');
+    const compareTableBody = document.getElementById('compareTableBody');
+    const proofText = document.getElementById('proofText');
+
+    const finalScore = document.getElementById('finalScore');
+    const finalPercent = document.getElementById('finalPercent');
+    const obsScore = document.getElementById('obsScore');
+    const otherScore = document.getElementById('otherScore');
+    const teacherComment = document.getElementById('teacherComment');
+    const reviewAdvice = document.getElementById('reviewAdvice');
+
+    // ---------- Қосымша canvas-тар ----------
+    const solidCanvas = document.getElementById('solidCanvas');
+    const liquidCanvas = document.getElementById('liquidCanvas');
+    const gasCanvas = document.getElementById('gasCanvas');
+
+    // ---------- Жалпы параметрлер ----------
+    const stateLabels = {
+      solid: 'Қатты',
+      liquid: 'Сұйық',
+      gas: 'Газ'
+    };
+
+    const uiState = {
+      currentState: 'solid',
+      temp: 45,
+      paused: false,
+      showDistances: false,
+      showTrails: false,
+      teacherMode: false
+    };
+
+    // ---------- Бағалау жүйесінің күйі ----------
+    const scoreState = {
+      exp1: 0,          // 1 балл
+      exp2: 0,          // 2 балл
+      table: 0,         // 4 балл
+      proof: 0,         // 3 балл
+      mysterySolved: false,
+      tempChecked: false,
+      tableChecked: false,
+      proofChecked: false,
+      mysteryAttempts: 0,
+      currentMysteryAnswer: 'solid'
+    };
+
+    // ---------- Кесте параметрлері ----------
+    const tableRows = [
+      {
+        key: 'placement',
+        title: 'Бөлшектердің орналасуы',
+        options: [
+          'өте тығыз, реттелген',
+          'жақын, бірақ ретсіз',
+          'алшақ, ретсіз'
+        ],
+        correct: {
+          solid: 'өте тығыз, реттелген',
+          liquid: 'жақын, бірақ ретсіз',
+          gas: 'алшақ, ретсіз'
+        }
+      },
+      {
+        key: 'distance',
+        title: 'Бөлшектер арақашықтығы',
+        options: ['өте аз', 'аз', 'өте үлкен'],
+        correct: {
+          solid: 'өте аз',
+          liquid: 'аз',
+          gas: 'өте үлкен'
+        }
+      },
+      {
+        key: 'motion',
+        title: 'Қозғалысы',
+        options: [
+          'өз орнында тербеледі',
+          'сырғып, орын алмастырады',
+          'еркін, жылдам, ретсіз қозғалады'
+        ],
+        correct: {
+          solid: 'өз орнында тербеледі',
+          liquid: 'сырғып, орын алмастырады',
+          gas: 'еркін, жылдам, ретсіз қозғалады'
+        }
+      },
+      {
+        key: 'shape',
+        title: 'Пішіні',
+        options: [
+          'пішінін сақтайды',
+          'ыдыс пішінін қабылдайды',
+          'тұрақты пішіні жоқ'
+        ],
+        correct: {
+          solid: 'пішінін сақтайды',
+          liquid: 'ыдыс пішінін қабылдайды',
+          gas: 'тұрақты пішіні жоқ'
+        }
+      },
+      {
+        key: 'volume',
+        title: 'Көлемі',
+        options: [
+          'көлемін сақтайды',
+          'көлемін сақтайды',
+          'берілген көлемді толтырады'
+        ],
+        correct: {
+          solid: 'көлемін сақтайды',
+          liquid: 'көлемін сақтайды',
+          gas: 'берілген көлемді толтырады'
+        }
+      }
+    ];
+
+    // ---------- Кестені автоматты құрастыру ----------
+    function buildCompareTable() {
+      compareTableBody.innerHTML = '';
+      tableRows.forEach((row) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.title}</td>
+          <td>${createSelectHTML(row, 'solid')}</td>
+          <td>${createSelectHTML(row, 'liquid')}</td>
+          <td>${createSelectHTML(row, 'gas')}</td>
+        `;
+        compareTableBody.appendChild(tr);
+      });
+    }
+
+    function createSelectHTML(row, state) {
+      const options = row.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('');
+      return `<select data-row="${row.key}" data-state="${state}"><option value="">Таңда</option>${options}</select>`;
+    }
+
+    buildCompareTable();
+
+    // ---------- Көмекші функциялар ----------
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function setFeedback(el, type, text) {
+      el.className = `feedback ${type}`;
+      el.textContent = text;
+    }
+
+    function clearFeedback(el) {
+      el.className = 'feedback';
+      el.textContent = '';
+    }
+
+    function updateObservationPanel() {
+      // Бұл нұсқада бөлек «Бақылау нәтижесі» панелі алынып тасталды.
+      // Бақылау енді тікелей модель, сұрақтар және салыстыру кестесі арқылы жүргізіледі.
+    }
+
+    // ---------- Симуляцияға арналған класс ----------
+    class ParticleSim {
+      constructor(canvas, type, isMystery = false) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.type = type;
+        this.isMystery = isMystery;
+        this.particles = [];
+        this.temp = 45;
+        this.showDistances = false;
+        this.showTrails = false;
+        this.frame = 0;
+        this.init();
+      }
+
+      init() {
+        this.particles = [];
+        if (this.type === 'solid') this.makeSolid();
+        if (this.type === 'liquid') this.makeLiquid();
+        if (this.type === 'gas') this.makeGas();
+      }
+
+      setType(type) {
+        this.type = type;
+        this.init();
+      }
+
+      setTemp(temp) {
+        this.temp = temp;
+      }
+
+      makeSolid() {
+        const cols = this.canvas.width > 500 ? 7 : 5;
+        const rows = this.canvas.height > 300 ? 7 : 5;
+        const spacing = this.canvas.width > 500 ? 36 : 32;
+        const totalWidth = (cols - 1) * spacing;
+        const totalHeight = (rows - 1) * spacing;
+        const startX = this.canvas.width / 2 - totalWidth / 2;
+        const startY = this.canvas.height / 2 - totalHeight / 2;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = startX + c * spacing;
+            const y = startY + r * spacing;
+            this.particles.push({
+              x,
+              y,
+              homeX: x,
+              homeY: y,
+              vx: 0,
+              vy: 0,
+              angle: rand(0, Math.PI * 2),
+              radius: 8,
+              trail: []
+            });
+          }
+        }
+      }
+
+      makeLiquid() {
+        const count = this.canvas.width > 500 ? 34 : 22;
+        const left = 60;
+        const right = this.canvas.width - 60;
+        const bottom = this.canvas.height - 34;
+        const top = this.canvas.height * 0.46;
+        const targetLevel = this.canvas.height * 0.69;
+
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: rand(left, right),
+            y: rand(top, bottom),
+            vx: rand(-0.9, 0.9),
+            vy: rand(-0.9, 0.9),
+            homeY: targetLevel + rand(-22, 22),
+            phase: rand(0, Math.PI * 2),
+            radius: 8,
+            trail: []
+          });
+        }
+      }
+
+      makeGas() {
+        const count = this.canvas.width > 500 ? 24 : 18;
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: rand(40, this.canvas.width - 40),
+            y: rand(40, this.canvas.height - 40),
+            vx: rand(-2, 2),
+            vy: rand(-2, 2),
+            radius: 7,
+            trail: []
+          });
+        }
+      }
+
+      update() {
+        if (uiState.paused && !this.isMystery) return;
+
+        this.frame += 1;
+        if (this.type === 'solid') this.updateSolid();
+        if (this.type === 'liquid') this.updateLiquid();
+        if (this.type === 'gas') this.updateGas();
+      }
+
+      updateSolid() {
+        const intensity = 0.4 + this.temp / 45;
+        this.particles.forEach((p, i) => {
+          p.angle += 0.03 + i * 0.0002;
+          const ax = Math.cos(p.angle) * intensity * 0.8;
+          const ay = Math.sin(p.angle * 1.2) * intensity * 0.8;
+          p.x = p.homeX + ax;
+          p.y = p.homeY + ay;
+          this.pushTrail(p);
+        });
+      }
+
+      updateLiquid() {
+        const speedFactor = 0.55 + this.temp / 95;
+        const left = 18;
+        const right = this.canvas.width - 18;
+        const bottom = this.canvas.height - 18;
+        const top = this.canvas.height * 0.42;
+        const targetLevel = this.canvas.height * 0.69;
+
+        this.particles.forEach((p, index) => {
+          // Сұйықта бөлшектер төменгі бөлікте көбірек шоғырланады,
+          // бірақ үнемі араласып, жоғары-төмен орын алмастырады.
+          p.phase += 0.03 + index * 0.0004;
+          const thermalX = rand(-0.09, 0.09) * speedFactor;
+          const thermalY = rand(-0.08, 0.08) * speedFactor;
+          const waveY = Math.sin(p.phase) * (0.035 + this.temp / 2600);
+          const restoreY = (p.homeY - p.y) * 0.012;
+
+          p.vx += thermalX;
+          p.vy += thermalY + waveY + restoreY;
+
+          p.vx *= 0.988;
+          p.vy *= 0.988;
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Қабырғалармен соқтығысу
+          if (p.x < left) { p.x = left; p.vx *= -0.75; }
+          if (p.x > right) { p.x = right; p.vx *= -0.75; }
+          if (p.y < top) { p.y = top; p.vy = Math.abs(p.vy) * 0.45; }
+          if (p.y > bottom) { p.y = bottom; p.vy = -Math.abs(p.vy) * 0.45; }
+
+          // Бөлшектер тым жоғары көтеріліп кетпесін, бірақ астыңғы қабатқа жабысып та қалмасын.
+          if (p.y < targetLevel - 70) p.vy += 0.05;
+          if (p.y > targetLevel + 52) p.vy -= 0.06;
+        });
+
+        // Бөлшектер бір-бірінен өтіп кетпеуі үшін жеңіл итеріс
+        this.resolveRepulsion(20, 0.08);
+
+        this.particles.forEach((p) => {
+          this.pushTrail(p);
+        });
+      }
+
+      updateGas() {
+        const speedFactor = 1.1 + this.temp / 40;
+        const left = 12;
+        const right = this.canvas.width - 12;
+        const top = 12;
+        const bottom = this.canvas.height - 12;
+
+        this.particles.forEach((p) => {
+          p.x += p.vx * (speedFactor * 0.55);
+          p.y += p.vy * (speedFactor * 0.55);
+
+          if (p.x < left || p.x > right) {
+            p.vx *= -1;
+            p.x = clamp(p.x, left, right);
+          }
+          if (p.y < top || p.y > bottom) {
+            p.vy *= -1;
+            p.y = clamp(p.y, top, bottom);
+          }
+
+          // Температура жоғары болса, бағыт өзгерісі жиілеу байқалады
+          if (Math.random() < 0.02 + this.temp / 2500) {
+            const angle = rand(0, Math.PI * 2);
+            const mag = rand(0.7, 2);
+            p.vx = Math.cos(angle) * mag;
+            p.vy = Math.sin(angle) * mag;
+          }
+
+          this.pushTrail(p);
+        });
+      }
+
+      resolveRepulsion(minDist, power) {
+        for (let i = 0; i < this.particles.length; i++) {
+          for (let j = i + 1; j < this.particles.length; j++) {
+            const a = this.particles[i];
+            const b = this.particles[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy) || 0.001;
+            if (dist < minDist) {
+              const overlap = (minDist - dist) * power;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              a.x -= nx * overlap;
+              a.y -= ny * overlap;
+              b.x += nx * overlap;
+              b.y += ny * overlap;
+            }
+          }
+        }
+      }
+
+      pushTrail(p) {
+        if (!this.showTrails) {
+          p.trail = [];
+          return;
+        }
+
+        p.trail.push({ x: p.x, y: p.y });
+        const maxTrail = this.type === 'solid' ? 12 : 18;
+        if (p.trail.length > maxTrail) p.trail.shift();
+      }
+
+      drawContainer() {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.strokeStyle = '#8ea3bf';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(12, 12, this.canvas.width - 24, this.canvas.height - 24);
+
+        // Сұйық үшін түп жағында әлсіз толтыру фонды көрсетеміз
+        if (this.type === 'liquid') {
+          ctx.fillStyle = 'rgba(77, 139, 255, 0.07)';
+          ctx.fillRect(12, this.canvas.height * 0.45, this.canvas.width - 24, this.canvas.height * 0.43);
+        }
+
+        // Қатты дененің жеке пішінін көзге анық көрсету үшін блок аймағын сызамыз
+        if (this.type === 'solid') {
+          const w = this.canvas.width > 500 ? 270 : 180;
+          const h = this.canvas.height > 300 ? 270 : 160;
+          ctx.setLineDash([8, 5]);
+          ctx.strokeStyle = 'rgba(90, 120, 170, 0.55)';
+          ctx.strokeRect(this.canvas.width / 2 - w / 2, this.canvas.height / 2 - h / 2, w, h);
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      }
+
+      drawDistances() {
+        if (!this.showDistances) return;
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 111, 237, 0.25)';
+        ctx.lineWidth = 1.3;
+
+        const limit = this.type === 'gas' ? 75 : this.type === 'liquid' ? 42 : 38;
+        const sampleCount = Math.min(this.particles.length, 12);
+
+        for (let i = 0; i < sampleCount; i++) {
+          const p = this.particles[i];
+          let nearest = null;
+          let nearestDist = Infinity;
+          for (let j = 0; j < this.particles.length; j++) {
+            if (i === j) continue;
+            const q = this.particles[j];
+            const d = Math.hypot(q.x - p.x, q.y - p.y);
+            if (d < nearestDist) {
+              nearestDist = d;
+              nearest = q;
+            }
+          }
+          if (nearest && nearestDist < limit) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(nearest.x, nearest.y);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      drawTrails() {
+        if (!this.showTrails) return;
+        const ctx = this.ctx;
+        this.particles.forEach((p) => {
+          if (p.trail.length < 2) return;
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(47, 111, 237, 0.18)';
+          ctx.lineWidth = 2;
+          ctx.moveTo(p.trail[0].x, p.trail[0].y);
+          for (let i = 1; i < p.trail.length; i++) {
+            ctx.lineTo(p.trail[i].x, p.trail[i].y);
+          }
+          ctx.stroke();
+        });
+      }
+
+      drawParticles() {
+        const ctx = this.ctx;
+        this.particles.forEach((p) => {
+          ctx.beginPath();
+          const gradient = ctx.createRadialGradient(p.x - 2, p.y - 2, 2, p.x, p.y, p.radius + 2);
+          gradient.addColorStop(0, '#ffffff');
+          gradient.addColorStop(0.35, '#8eb6ff');
+          gradient.addColorStop(1, '#2f6fed');
+          ctx.fillStyle = gradient;
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(24, 69, 152, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+      }
+
+      drawStateLabel() {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.fillStyle = 'rgba(31,45,61,0.82)';
+        ctx.font = 'bold 14px Segoe UI';
+        const label = this.isMystery ? 'Бақыла және анықта' : stateLabels[this.type];
+        ctx.fillText(label, 20, 32);
+        ctx.restore();
+      }
+
+      render() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.drawContainer();
+        this.drawTrails();
+        this.drawDistances();
+        this.drawParticles();
+        this.drawStateLabel();
+      }
+    }
+
+    // ---------- Симулятор объектілері ----------
+    const mainSim = new ParticleSim(mainCanvas, 'solid');
+    const solidSim = new ParticleSim(solidCanvas, 'solid');
+    const liquidSim = new ParticleSim(liquidCanvas, 'liquid');
+    const gasSim = new ParticleSim(gasCanvas, 'gas');
+    const mysterySim = new ParticleSim(mysteryCanvas, 'solid', true);
+
+    // ---------- Жалпы UI жаңарту ----------
+    function syncSimSettings() {
+      [mainSim, solidSim, liquidSim, gasSim].forEach((sim) => {
+        sim.setTemp(uiState.temp);
+        sim.showDistances = uiState.showDistances;
+        sim.showTrails = uiState.showTrails;
+      });
+      mysterySim.showDistances = uiState.showDistances;
+      mysterySim.showTrails = uiState.showTrails;
+      mysterySim.setTemp(45);
+    }
+
+    function setState(stateKey) {
+      uiState.currentState = stateKey;
+      mainSim.setType(stateKey);
+      updateObservationPanel();
+      document.querySelectorAll('.state-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.state === stateKey);
+      });
+    }
+
+    function setTemperature(value) {
+      uiState.temp = clamp(Number(value), 0, 100);
+      tempSlider.value = uiState.temp;
+      tempValue.textContent = uiState.temp;
+      syncSimSettings();
+      updateObservationPanel();
+    }
+
+    function resetMainModel() {
+      mainSim.setType(uiState.currentState);
+      solidSim.setType('solid');
+      liquidSim.setType('liquid');
+      gasSim.setType('gas');
+      syncSimSettings();
+      updateObservationPanel();
+    }
+
+    // ---------- Тәжірибе 1: Жасырын үлгі ----------
+    function newMystery() {
+      const states = ['solid', 'liquid', 'gas'];
+      const next = states[Math.floor(Math.random() * states.length)];
+      scoreState.currentMysteryAnswer = next;
+      scoreState.mysteryAttempts = 0;
+      scoreState.mysterySolved = false;
+      mysterySim.setType(next);
+      clearFeedback(mysteryFeedback);
+    }
+
+    function checkMysteryGuess(guess) {
+      scoreState.mysteryAttempts += 1;
+      if (guess === scoreState.currentMysteryAnswer) {
+        scoreState.mysterySolved = true;
+        scoreState.exp1 = 1;
+        setFeedback(mysteryFeedback, 'good', 'Дұрыс! Сен бөлшектердің орналасуы мен қозғалысына қарап күйді анықтадың.');
+      } else {
+        scoreState.exp1 = 0;
+        const hints = {
+          solid: 'Ишара: бұл күйде бөлшектер алысқа кетпей, өз орнының маңында ғана тербелуге бейім.',
+          liquid: 'Ишара: бұл күйде бөлшектер бір-біріне жақын, бірақ бірінің жанынан бірі сырғып өте алады.',
+          gas: 'Ишара: бұл күйде бөлшектер арасы ең алшақ және олар барлық бағытта еркін қозғалады.'
+        };
+        setFeedback(mysteryFeedback, 'warn', `Әлі дәл емес. ${hints[scoreState.currentMysteryAnswer]}`);
+      }
+      updateFinalPreview();
+    }
+
+    // ---------- Тәжірибе 2: Температураны өзгерт ----------
+    function checkTemperatureExperiment() {
+      let points = 0;
+      const messages = [];
+
+      if (tempQ1.value === 'b') {
+        points += 1;
+      } else if (tempQ1.value) {
+        messages.push('1-сұрақта қозғалыстың жылдамдауын тағы бақыла.');
+      } else {
+        messages.push('1-сұрақты таңдауды ұмытпа.');
+      }
+
+      if (tempQ2.value === 'b') {
+        points += 1;
+      } else if (tempQ2.value) {
+        messages.push('2-сұрақта газ бөлшектерінің еркін таралуын еске түсір.');
+      } else {
+        messages.push('2-сұрақты таңдауды ұмытпа.');
+      }
+
+      const reflection = tempReflection.value.trim().toLowerCase();
+      if (reflection.length < 10) {
+        messages.push('Қысқа бақылау жазбаңды толықтыр: «Температура артқанда...» деп бастап көр.');
+      } else {
+        messages.push('Бақылау жазбаң бар — жақсы. Енді оны кестемен байланыстырып көр.');
+      }
+
+      scoreState.exp2 = points;
+      scoreState.tempChecked = true;
+
+      if (points === 2) {
+        setFeedback(tempFeedback, 'good', `Жарайсың! Тәжірибе 2 бойынша ${points}/2 балл. ${messages.join(' ')}`);
+      } else if (points === 1) {
+        setFeedback(tempFeedback, 'warn', `Жақсы бастама: ${points}/2 балл. ${messages.join(' ')}`);
+      } else {
+        setFeedback(tempFeedback, 'bad', `Қайта бақылап көр: ${points}/2 балл. ${messages.join(' ')}`);
+      }
+      updateFinalPreview();
+    }
+
+    // ---------- Тәжірибе 3: Кестені тексеру ----------
+    function checkCompareTable() {
+      const selects = [...document.querySelectorAll('#compareTableBody select')];
+      let correct = 0;
+      const wrongRows = new Set();
+
+      selects.forEach((select) => {
+        const rowKey = select.dataset.row;
+        const state = select.dataset.state;
+        const row = tableRows.find((item) => item.key === rowKey);
+        const isCorrect = select.value === row.correct[state];
+        if (isCorrect) correct += 1;
+        else if (select.value) wrongRows.add(row.title);
+      });
+
+      const total = selects.length;
+      const points = Math.round((correct / total) * 4);
+      scoreState.table = points;
+      scoreState.tableChecked = true;
+
+      if (correct === total) {
+        setFeedback(tableFeedback, 'good', 'Өте жақсы! Кесте толық әрі дұрыс толтырылды. 4/4 балл.');
+      } else {
+        const hint = wrongRows.size
+          ? `Қайта қара: ${[...wrongRows].slice(0, 3).join(', ')}.`
+          : 'Кей ұяшықтар бос қалған сияқты.';
+        setFeedback(tableFeedback, points >= 2 ? 'warn' : 'bad', `Кесте бойынша ${points}/4 балл. ${hint} Бөлшектердің орналасуы, арақашықтығы және пішін/көлем айырмасын тағы салыстыр.`);
+      }
+      updateFinalPreview();
+    }
+
+    // ---------- Қысқа дәлелді бағалау ----------
+    function checkProof() {
+      const text = proofText.value.trim().toLowerCase();
+      let points = 0;
+
+      const solidKeywords = ['қатты', 'тығыз', 'реттел', 'тербел', 'пішінін сақ'];
+      const liquidKeywords = ['сұйық', 'жақын', 'орын алмастыр', 'сырғ', 'ыдыс пішін'];
+      const gasKeywords = ['газ', 'алшақ', 'еркін', 'көлем', 'барлық көлем', 'ретсіз'];
+
+      const hasSolid = solidKeywords.some((word) => text.includes(word));
+      const hasLiquid = liquidKeywords.some((word) => text.includes(word));
+      const hasGas = gasKeywords.some((word) => text.includes(word));
+
+      if (hasSolid) points += 1;
+      if (hasLiquid) points += 1;
+      if (hasGas) points += 1;
+
+      if (text.length < 35) {
+        points = Math.min(points, 1);
+      }
+
+      scoreState.proof = points;
+      scoreState.proofChecked = true;
+
+      if (points === 3) {
+        setFeedback(proofFeedback, 'good', 'Қорытындың мазмұнды. Сен үш күйдің айырмасын бөлшектердің орналасуы, арақашықтығы және қозғалысы арқылы дәлелдедің. 3/3 балл.');
+      } else if (points === 2) {
+        setFeedback(proofFeedback, 'warn', 'Жақсы. Бірақ бір күйдің дәлелі әлсіздеу. Қатты, сұйық, газдың үшеуін де жеке атап, қозғалысын салыстыр. 2/3 балл.');
+      } else {
+        setFeedback(proofFeedback, 'bad', 'Қорытындыңды толықтыр. Кемінде екі-үш сөйлем жазып, бөлшектердің орналасуы, арақашықтығы және қозғалысын ата. 0–1/3 балл.');
+      }
+      updateFinalPreview();
+    }
+
+    // ---------- Жалпы нәтижені есептеу ----------
+    function computeTotal() {
+      const observationPart = scoreState.exp1 + scoreState.exp2;   // 3 балл
+      const otherPart = scoreState.table + scoreState.proof;       // 7 балл
+      const total = observationPart + otherPart;
+      const percent = Math.round((total / 10) * 100);
+
+      return {
+        observationPart,
+        otherPart,
+        total,
+        percent
+      };
+    }
+
+    function updateFinalPreview() {
+      const result = computeTotal();
+      finalScore.textContent = `${result.total} / 10`;
+      finalPercent.textContent = `${result.percent}%`;
+      obsScore.textContent = `${result.observationPart} / 3`;
+      otherScore.textContent = `${result.otherPart} / 7`;
+    }
+
+    function finalizeResults() {
+      const result = computeTotal();
+      updateFinalPreview();
+
+      let comment = '';
+      if (result.total >= 9) {
+        comment = 'Тақырыпты өте жақсы меңгердің. Бөлшектердің моделін дұрыс қолданып, айырмашылықтарды дәлелдей алдың.';
+      } else if (result.total >= 7) {
+        comment = 'Жақсы нәтиже. Негізгі айырмашылықтарды түсінесің, енді дәлелдеуді сәл нақтылай түссең болады.';
+      } else if (result.total >= 4) {
+        comment = 'Негізгі түсінік бар, бірақ кей белгілерді шатастырып тұрсың. Бақылауды тағы бір рет жүйелеп шық.';
+      } else {
+        comment = 'Әзірге қиналып тұрсың. Алдымен негізгі модельді қайта бақылап, әр күйдің қозғалысын жеке қара.';
+      }
+
+      const tips = [];
+      if (scoreState.exp1 < 1) tips.push('жасырын үлгідегі күйді анықтауды');
+      if (scoreState.exp2 < 2) tips.push('температура әсерін');
+      if (scoreState.table < 3) tips.push('салыстыру кестесін');
+      if (scoreState.proof < 2) tips.push('қысқа дәлел жазуды');
+
+      teacherComment.textContent = comment;
+      reviewAdvice.textContent = tips.length
+        ? `Қайта қарау керек: ${tips.join(', ')}.`
+        : 'Барлық бөлім жақсы орындалды. Енді ауызша түсіндіріп беруге тырыс.';
+    }
+
+    // ---------- Толық қайта өту ----------
+    function fullReset() {
+      // Бағалау күйін бастапқыға келтіру
+      scoreState.exp1 = 0;
+      scoreState.exp2 = 0;
+      scoreState.table = 0;
+      scoreState.proof = 0;
+      scoreState.mysterySolved = false;
+      scoreState.tempChecked = false;
+      scoreState.tableChecked = false;
+      scoreState.proofChecked = false;
+      scoreState.mysteryAttempts = 0;
+
+      // Интерфейс күйін бастапқыға келтіру
+      tempQ1.value = '';
+      tempQ2.value = '';
+      tempReflection.value = '';
+      proofText.value = '';
+      clearFeedback(mysteryFeedback);
+      clearFeedback(tempFeedback);
+      clearFeedback(tableFeedback);
+      clearFeedback(proofFeedback);
+
+      document.querySelectorAll('#compareTableBody select').forEach((select) => {
+        select.value = '';
+      });
+
+      uiState.paused = false;
+      pauseBtn.textContent = 'Тоқтату';
+      compareToggle.checked = false;
+      compareWrap.style.display = 'none';
+      distanceToggle.checked = false;
+      trailToggle.checked = false;
+      uiState.showDistances = false;
+      uiState.showTrails = false;
+
+      setTemperature(45);
+      setState('solid');
+      resetMainModel();
+      newMystery();
+      teacherComment.textContent = 'Жаңа өтуге дайынсың.';
+      reviewAdvice.textContent = 'Әуелі бақылаудан баста.';
+      updateFinalPreview();
+    }
+
+    // ---------- Анимация циклі ----------
+    function animate() {
+      syncSimSettings();
+
+      mainSim.update();
+      solidSim.update();
+      liquidSim.update();
+      gasSim.update();
+      mysterySim.update();
+
+      mainSim.render();
+      solidSim.render();
+      liquidSim.render();
+      gasSim.render();
+      mysterySim.render();
+
+      requestAnimationFrame(animate);
+    }
+
+    // ---------- Оқиғалар ----------
+    document.querySelectorAll('.state-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setState(btn.dataset.state));
+    });
+
+    tempSlider.addEventListener('input', (e) => {
+      setTemperature(e.target.value);
+    });
+
+    heatBtn.addEventListener('click', () => setTemperature(uiState.temp + 12));
+    coolBtn.addEventListener('click', () => setTemperature(uiState.temp - 12));
+
+    pauseBtn.addEventListener('click', () => {
+      uiState.paused = !uiState.paused;
+      pauseBtn.textContent = uiState.paused ? 'Жалғастыру' : 'Тоқтату';
+    });
+
+    resetBtn.addEventListener('click', resetMainModel);
+
+    distanceToggle.addEventListener('change', (e) => {
+      uiState.showDistances = e.target.checked;
+    });
+
+    trailToggle.addEventListener('change', (e) => {
+      uiState.showTrails = e.target.checked;
+    });
+
+    compareToggle.addEventListener('change', (e) => {
+      compareWrap.style.display = e.target.checked ? 'block' : 'none';
+    });
+
+    helpBtn.addEventListener('click', () => {
+      const isOpen = helpPanel.style.display === 'block';
+      helpPanel.style.display = isOpen ? 'none' : 'block';
+    });
+
+    teacherModeBtn.addEventListener('click', () => {
+      uiState.teacherMode = true;
+      teacherPanel.style.display = 'block';
+      teacherModeBtn.classList.add('active');
+      studentModeBtn.classList.remove('active');
+      modeBadge.textContent = 'Режим: Мұғалім';
+    });
+
+    studentModeBtn.addEventListener('click', () => {
+      uiState.teacherMode = false;
+      teacherPanel.style.display = 'none';
+      studentModeBtn.classList.add('active');
+      teacherModeBtn.classList.remove('active');
+      modeBadge.textContent = 'Режим: Оқушы';
+    });
+
+    document.querySelectorAll('.guess-btn').forEach((btn) => {
+      btn.addEventListener('click', () => checkMysteryGuess(btn.dataset.guess));
+    });
+
+    newMysteryBtn.addEventListener('click', newMystery);
+    document.getElementById('checkTempBtn').addEventListener('click', checkTemperatureExperiment);
+    document.getElementById('checkTableBtn').addEventListener('click', checkCompareTable);
+    document.getElementById('checkProofBtn').addEventListener('click', checkProof);
+    document.getElementById('finalizeBtn').addEventListener('click', finalizeResults);
+    document.getElementById('retryBtn').addEventListener('click', fullReset);
+
+    // ---------- Бастапқы күй ----------
+    setState('solid');
+    setTemperature(45);
+    newMystery();
+    updateFinalPreview();
+    animate();
+  </script>
+</body>
+</html>
